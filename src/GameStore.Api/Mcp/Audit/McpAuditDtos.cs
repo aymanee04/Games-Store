@@ -4,7 +4,6 @@
 public record McpAuditRecord(
     string? UserId,
     string? UserName,
-    Guid? ApiKeyId,
     string Kind,
     string Target,
     string? ArgumentsJson,
@@ -17,8 +16,6 @@ public record McpAuditDto(
     DateTime TimestampUtc,
     string? UserId,
     string? UserName,
-    Guid? ApiKeyId,
-    string AuthMethod,
     string Kind,
     string Target,
     string? ArgumentsJson,

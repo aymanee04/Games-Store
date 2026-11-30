@@ -1,12 +1,10 @@
 ﻿using GameStore.Api.Mcp.Audit;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GameStore.Api.Mcp.Controllers;
 
 [ApiController]
 [Route("api/mcp/audit")]
-[Authorize(Roles = "Admin")]
 public class McpAuditController(IMcpAuditService audit) : ControllerBase
 {
     [HttpGet]

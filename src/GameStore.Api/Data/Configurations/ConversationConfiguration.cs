@@ -17,11 +17,5 @@ public class ConversationConfiguration : IEntityTypeConfiguration<Conversation>
 
         // "My most recent chats" lookups and per-user cleanup
         builder.HasIndex(c => new { c.UserId, c.UpdatedAtUtc });
-
-        // Deleting a user deletes their chats
-        builder.HasOne(c => c.User)
-            .WithMany()
-            .HasForeignKey(c => c.UserId)
-            .OnDelete(DeleteBehavior.Cascade);
     }
 }

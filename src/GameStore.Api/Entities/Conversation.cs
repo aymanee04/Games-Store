@@ -1,12 +1,10 @@
-﻿using Microsoft.Extensions.AI;
-
+﻿
 namespace GameStore.Api.Entities;
 
 public class Conversation
 {
     public Guid Id { get; set; }
-    public string UserId { get; set; } = null!;
-    public ApplicationUser User { get; set; } = null!;
+    public string UserId { get; set; } = "anonymous";
 
     public string? Title { get; set; }
 

@@ -4,13 +4,9 @@ using GameStore.Api.AI.Interfaces;
 using GameStore.Api.AI.services;
 using GameStore.Api.AI.Services;
 using GameStore.Api.Data;
-using GameStore.Api.Entities;
 using GameStore.Api.Infrastructure;
 using GameStore.Api.Services;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
 using Microsoft.SemanticKernel;
 
 namespace GameStore.Api.Extensions;
@@ -27,8 +23,6 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IGameService, GameService>();
         services.AddScoped<IGenreService, GenreService>();
         services.AddScoped<IStudioService, StudioService>();
-        services.AddScoped<ITokenService, TokenService>();
-        services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<ICsvGameParser, CsvGameParser>();
         services.AddSingleton(TimeProvider.System);
         
@@ -65,38 +59,6 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IDocumentExtractionService, DocumentExtractionService>();
         services.AddScoped<IGameImportService, GameImportService>();
 
-        services.AddIdentityCore<ApplicationUser>(o =>
-        {
-            o.User.RequireUniqueEmail = true;
-            o.Password.RequiredLength = 8;
-            o.Lockout.MaxFailedAccessAttempts = 5;
-            o.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
-        })
-        .AddRoles<IdentityRole>()
-        .AddEntityFrameworkStores<AppDbContext>()
-        .AddSignInManager();
-
-        services.AddAuthentication(options =>
-        {
-            options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-            options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-        })
-        .AddJwtBearer(options =>
-        {
-            options.TokenValidationParameters = new TokenValidationParameters
-            {
-                ValidateIssuer = true,
-                ValidateAudience = true,
-                ValidateLifetime = true,
-                ValidateIssuerSigningKey = true,
-                ValidIssuer = configuration["JWT_ISSUER"] ?? throw new InvalidOperationException("Jwt:Issuer configuration is missing."),
-                ValidAudience = configuration["JWT_AUDIENCE"] ?? throw new InvalidOperationException("Jwt:Audience configuration is missing."),
-                IssuerSigningKey = new SymmetricSecurityKey(
-                    Encoding.UTF8.GetBytes(configuration["JWT_KEY"] ?? throw new InvalidOperationException("JWT_KEY configuration is missing.")))
-            };
-        });
-
-        services.AddAuthorization();
         services.AddControllers();
         services.AddProblemDetails();
         services.AddExceptionHandler<GlobalExceptionHandler>();

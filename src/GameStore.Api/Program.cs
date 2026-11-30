@@ -7,10 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddEnvironmentVariables();
 builder.Services
     .AddOptions<AssistantMcpOptions>()
-    .Bind(builder.Configuration.GetSection(AssistantMcpOptions.SectionName))
-    .Validate(o => !o.Enabled || !string.IsNullOrWhiteSpace(o.ApiKey),
-        "AssistantMcp:ApiKey is required when AssistantMcp:Enabled is true.")
-    .ValidateOnStart();
+    .Bind(builder.Configuration.GetSection(AssistantMcpOptions.SectionName));
 
 builder.Services.AddApplicationServices(builder.Configuration);
 builder.Services.AddGameStoreMcp();
@@ -24,8 +21,6 @@ var app = builder.Build();
 app.UseCors("Client");
 app.UseExceptionHandler();
 app.UseStatusCodePages();
-app.UseAuthentication();
-app.UseAuthorization();
 
 if (app.Environment.IsDevelopment())
 {

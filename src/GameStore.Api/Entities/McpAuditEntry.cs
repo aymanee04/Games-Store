@@ -13,11 +13,6 @@ public class McpAuditEntry
     public string? UserId { get; set; }
     public string? UserName { get; set; }
 
-    /// <summary>Set when the call was authenticated with an API key.</summary>
-    public Guid? ApiKeyId { get; set; }
-
-    /// <summary>"jwt" or "api-key".</summary>
-    public string AuthMethod { get; set; } = null!;
 
     /// <summary>"tool", "resource" or "prompt".</summary>
     public string Kind { get; set; } = null!;

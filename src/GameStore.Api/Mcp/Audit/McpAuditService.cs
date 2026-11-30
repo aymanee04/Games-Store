@@ -23,9 +23,7 @@ public class McpAuditService(
         {
             TimestampUtc = time.GetUtcNow().UtcDateTime,
             UserId = record.UserId,
-            UserName = record.UserName?.Trim().ToLowerInvariant(),
-            ApiKeyId = record.ApiKeyId,
-            AuthMethod = record.ApiKeyId is null ? "jwt" : "api-key",
+            UserName = record.UserName,
             Kind = record.Kind,
             Target = Truncate(record.Target, 200)!,
             ArgumentsJson = Truncate(record.ArgumentsJson, MaxArgumentChars),
@@ -57,7 +55,7 @@ public class McpAuditService(
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .Select(e => new McpAuditDto(
-                e.Id, e.TimestampUtc, e.UserId, e.UserName, e.ApiKeyId, e.AuthMethod,
+                e.Id, e.TimestampUtc, e.UserId, e.UserName,
                 e.Kind, e.Target, e.ArgumentsJson, e.Succeeded, e.Error, e.DurationMs))
             .ToListAsync(ct);
 

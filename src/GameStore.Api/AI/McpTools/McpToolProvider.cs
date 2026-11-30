@@ -43,9 +43,9 @@ public sealed class McpToolProvider(
             if (DateTime.UtcNow - _lastFailureUtc < RetryAfterFailure)
                 return [];
 
-            if (string.IsNullOrWhiteSpace(settings.Endpoint) || string.IsNullOrWhiteSpace(settings.ApiKey))
+            if (string.IsNullOrWhiteSpace(settings.Endpoint))
             {
-                _logger.LogWarning("AssistantMcp is enabled but Endpoint or ApiKey is empty. Using the local tools.");
+                _logger.LogWarning("AssistantMcp is enabled but Endpoint is empty. Using the local tools.");
                 _lastFailureUtc = DateTime.UtcNow;
                 return [];
             }
@@ -55,11 +55,7 @@ public sealed class McpToolProvider(
                 var transport = new HttpClientTransport(new HttpClientTransportOptions
                 {
                     Endpoint = new Uri(settings.Endpoint),
-                    TransportMode = HttpTransportMode.StreamableHttp,
-                    AdditionalHeaders = new Dictionary<string, string>
-                    {
-                        ["Authorization"] = $"Bearer {settings.ApiKey}"
-                    }
+                    TransportMode = HttpTransportMode.StreamableHttp
                 }, loggerFactory);
 
                 var client = await McpClient.CreateAsync(
