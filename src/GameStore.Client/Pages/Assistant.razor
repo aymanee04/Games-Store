@@ -13,11 +13,9 @@
         <h1>Admin assistant</h1>
 
         <p class="hint">
-            Ask in plain language, for example: <em>games from ubisoft released before 2026</em>,
+            Ask in plain language.
             Changes are only proposed. Nothing is saved until you confirm.
-            The assistant remembers the last few messages of this chat, so you can say things like
-            <em>make it 15 instead</em>. Use <strong>New chat</strong> to start fresh.
-        </p>
+            The assistant remembers the last few messages of this chat</p>
 
         @if (_error is not null)
         {
@@ -44,7 +42,7 @@
 
         <label for="message">Your request</label>
         <textarea id="message" rows="3" maxlength="1000" disabled="@_busy"
-                  @bind="_message" @bind:event="oninput"></textarea>
+                  @bind="_message" @bind:event="oninput" @onkeydown="OnMessageKeyDownAsync"></textarea>
 
         <div class="actions">
             <button type="button" class="primary" @onclick="AskAsync"
@@ -192,7 +190,7 @@
     private string? _error;
     private bool _unauthorized;
     private CancellationTokenSource? _cts;
-    private string? _conversationId;   // set by the server on the first reply
+    private string? _conversationId;
     private AssistantProviders? _providers;
     private string _provider = "";     // "" = the server's default
     private TimeSpan _elapsed;
@@ -220,7 +218,7 @@
         _error = null;
         _unauthorized = false;
         _busy = true;
-        _busyText = "Thinking… this runs on your machine and can take a minute or two.";
+        _busyText = "Thinking…";
 
         var cts = _cts = new CancellationTokenSource();
 
@@ -253,7 +251,6 @@
 
     private void Cancel() => _cts?.Cancel();
 
-    // Forget the conversation on the client; the server drops its copy after 30 idle minutes.
     private void NewChat()
     {
         _conversationId = null;
@@ -345,6 +342,14 @@
         c.Field is "Name" or "Genre" or "Studio" ? Pretty(c.After) : c.After;
 
     private static string Pretty(string value) => CultureInfo.CurrentCulture.TextInfo.ToTitleCase(value);
+
+    private async Task OnMessageKeyDownAsync(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" && !e.ShiftKey && !_busy && _message.Trim().Length >= 3)
+        {
+            await AskAsync();
+        }
+    }
 
     public void Dispose() => _cts?.Cancel();
 }

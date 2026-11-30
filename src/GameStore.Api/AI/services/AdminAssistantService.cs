@@ -119,6 +119,9 @@ public class AdminAssistantService(
 
         string reply;
         var watch = Stopwatch.StartNew();
+        
+        logger.LogInformation("Tools offered: {Tools}",
+            string.Join(", ", requestKernel.Plugins.SelectMany(p => p).Select(f => $"{f.PluginName}-{f.Name}")));
 
         try
         {

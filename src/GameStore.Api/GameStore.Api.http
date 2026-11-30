@@ -76,7 +76,7 @@ Content-Type: application/json
 POST {{host}}/api/auth/login
 Content-Type: application/json
 
-{ "Email": "john.doe@example.com", "Password": "Password123!" }
+{ "Email": "aymane@gamestore.com", "Password": "@Admin2004" }
 
 #### Register
 POST {{host}}/api/auth/register
