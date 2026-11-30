@@ -9,8 +9,6 @@
 
 <PageTitle>Import games</PageTitle>
 
-<AuthorizeView Roles="Admin">
-    <Authorized>
         <h1>Import games from a CSV file</h1>
 
         @if (_error is not null)
@@ -179,25 +177,6 @@
                 <a href="games">View all games</a>
             </div>
         }
-    </Authorized>
-
-    <NotAuthorized>
-        <h1>Import games from a CSV file</h1>
-        @if (context.User.Identity?.IsAuthenticated == true)
-        {
-            <p>Your account does not have the Admin role, so you cannot import games.</p>
-        }
-        else
-        {
-            <p>You need to <a href="login?returnUrl=%2Fadmin%2Fimport">log in</a> as an admin to import games.</p>
-        }
-    </NotAuthorized>
-
-    <Authorizing>
-        <p>Checking your session…</p>
-    </Authorizing>
-</AuthorizeView>
-
 @code {
     private enum Step { Input, Review, Done }
 

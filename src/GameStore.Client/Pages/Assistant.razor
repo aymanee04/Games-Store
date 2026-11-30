@@ -1,4 +1,4 @@
-ï»¿@page "/admin/assistant"
+@page "/admin/assistant"
 @using System.Diagnostics
 @using System.Globalization
 @using GameStore.Client.Models
@@ -8,8 +8,6 @@
 
 <PageTitle>Assistant</PageTitle>
 
-<AuthorizeView Roles="Admin">
-    <Authorized>
         <h1>Admin assistant</h1>
 
         <p class="hint">
@@ -111,7 +109,7 @@
                             {
                                 <tr>
                                     <td>@change.Field</td>
-                                    <td>@(change.Before is null ? "â€”" : Show(change))</td>
+                                    <td>@(change.Before is null ? "—" : Show(change))</td>
                                     <td>@ShowAfter(change)</td>
                                 </tr>
                             }
@@ -152,25 +150,6 @@
                 }
             </div>
         }
-    </Authorized>
-
-    <NotAuthorized>
-        <h1>Admin assistant</h1>
-        @if (context.User.Identity?.IsAuthenticated == true)
-        {
-            <p>Your account does not have the Admin role, so you cannot use the assistant.</p>
-        }
-        else
-        {
-            <p>You need to <a href="login?returnUrl=%2Fadmin%2Fassistant">log in</a> as an admin to use the assistant.</p>
-        }
-    </NotAuthorized>
-
-    <Authorizing>
-        <p>Checking your sessionâ€¦</p>
-    </Authorizing>
-</AuthorizeView>
-
 @code {
     private enum ItemState { Pending, Saved, Failed }
 
@@ -218,7 +197,7 @@
         _error = null;
         _unauthorized = false;
         _busy = true;
-        _busyText = "Thinkingâ€¦";
+        _busyText = "Thinking…";
 
         var cts = _cts = new CancellationTokenSource();
 
@@ -265,7 +244,7 @@
         _error = null;
         _unauthorized = false;
         _busy = true;
-        _busyText = "Savingâ€¦";
+        _busyText = "Saving…";
 
         try
         {
@@ -282,7 +261,7 @@
         _error = null;
         _unauthorized = false;
         _busy = true;
-        _busyText = "Savingâ€¦";
+        _busyText = "Saving…";
 
         try
         {
